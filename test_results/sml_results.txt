@@ -1,0 +1,389 @@
+# Generated 2026-12-14 02:47:42 on Linux 7.3.8-1-cachyos
+# Command: sml SML_tests.sml
+
+Standard ML of New Jersey v110.79 [built: Mon Oct  3 21:03:45 2022]
+[opening SML_tests.sml]
+val passed = ref 0 : int ref
+val failed = ref 0 : int ref
+val report = fn : string -> bool -> string -> string -> unit
+val section = fn : string -> unit
+SML_tests.sml:22.27 Warning: calling polyEqual
+val checkEq = fn : (''a -> string) -> string -> ''a -> ''a -> unit
+[autoloading]
+[library $SMLNJ-BASIS/basis.cm is stable]
+[library $SMLNJ-BASIS/(basis.cm):basis-common.cm is stable]
+[autoloading done]
+val checkReal = fn : string -> real -> real -> unit
+[autoloading]
+[autoloading done]
+val checkAll = fn : string -> ('a -> bool) -> 'a list -> unit
+val checkRaises = fn : string -> (unit -> 'a) -> unit
+val showI = fn : int -> string
+[autoloading]
+[autoloading done]
+val showB = fn : bool -> string
+val showS = fn : string -> string
+[autoloading]
+[autoloading done]
+val showL = fn : ('a -> string) -> 'a list -> string
+val showIL = fn : int list -> string
+val checkInt = fn : string -> int -> int -> unit
+val checkBool = fn : string -> bool -> bool -> unit
+val checkIL = fn : string -> int list -> int list -> unit
+val checkSL = fn : string -> string list -> string list -> unit
+val sampleLists =
+  [[],[~3],[0],[1],[2],[7],[~3,~3],[0,~3],[1,~3],[2,~3],[7,~3],[~3,0],...]
+  : int list list
+
+==== Basic expressions and values ====
+val it = () : unit
+val f = fn : real * real -> real
+PASS  f(2.0,3.0)   got: 8.5
+PASS  f(0.0,0.0)   got: 1.5
+PASS  f(~1.0,~1.0)   got: 1.5
+val it = 3 : int
+val it = 5 : int
+[autoloading]
+[autoloading done]
+opening Math
+  type real = ?.real
+  val pi : real
+  val e : real
+  val sqrt : real -> real
+  val sin : real -> real
+  val cos : real -> real
+  val tan : real -> real
+  val asin : real -> real
+  val acos : real -> real
+  val atan : real -> real
+  val atan2 : real * real -> real
+  val exp : real -> real
+  val pow : real * real -> real
+  val ln : real -> real
+  val log10 : real -> real
+  val sinh : real -> real
+  val cosh : real -> real
+  val tanh : real -> real
+val it = 1.41421356237 : real
+val it = false : bool
+val it = false : bool
+val it = ~1.2 : real
+val it = 1.5E12 : real
+val it = ~12 : int
+val it = 14 : int
+val it = 8 : int
+val it = "nine" : string
+val it = "" : string
+PASS  3+2   got: 5
+PASS  3 + 5   got: 8
+PASS  sqrt(2.0)   got: 1.41421356237
+PASS  sqrt(2.0)^2 = 2.0   got: 2.0
+PASS  not(true)   got: false
+PASS  true andalso false   got: false
+PASS  true orelse false   got: true
+PASS  ~1.2   got: ~1.2
+PASS  1.5e12   got: 1.5E12
+PASS  ~12   got: ~12
+PASS  "nine" size   got: "nine"
+PASS  size ""   got: 0
+val three = 3 : int
+val five = 5 : int
+PASS  three   got: 3
+PASS  five   got: 5
+PASS  three + five   got: 8
+
+==== double ====
+val it = () : unit
+val double = fn : int -> int
+PASS  double(222)   got: 444
+PASS  double(0)   got: 0
+PASS  double(~7)   got: ~14
+
+==== max (3 args) ====
+val it = () : unit
+val max = fn : int * int * int -> int
+PASS  max(3,2,2)   got: 3
+PASS  max(1,5,2)   got: 5
+PASS  max(1,2,9)   got: 9
+PASS  max(4,4,1) tie   got: 4
+PASS  max(5,5,5) all equal   got: 5
+PASS  max(~1,~5,~3) negatives   got: ~1
+val triples =
+  [(~2,~2,~2),(~2,~2,0),(~2,~2,3),(~2,0,~2),(~2,0,0),(~2,0,3),(~2,3,~2),
+   (~2,3,0),(~2,3,3),(0,~2,~2),(0,~2,0),(0,~2,3),...] : (int * int * int) list
+PASS  max = Int.max(Int.max) on 27 triples   got: 27/27 cases ok
+
+==== factorial (if-then-else) ====
+val it = () : unit
+val factorial = fn : int -> int
+PASS  factorial(0)   got: 1
+PASS  factorial(1)   got: 1
+PASS  factorial(5)   got: 120
+PASS  factorial(10)   got: 3628800
+PASS  factorial(n) = n*factorial(n-1), n=1..12   got: 12/12 cases ok
+
+==== gcd ====
+val it = () : unit
+val gcd = fn : int * int -> int
+PASS  gcd(12,30)   got: 6
+PASS  gcd(1,20)   got: 1
+PASS  gcd(126,2357)   got: 1
+PASS  gcd(125,56345)   got: 5
+PASS  gcd(7,7)   got: 7
+val euclid = fn : int * int -> int
+val pairs =
+  [(1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),(1,9),(1,10),(1,11),(1,12),
+   ...] : (int * int) list
+PASS  gcd = euclid on all pairs 1..30   got: 900/900 cases ok
+PASS  gcd divides both args, pairs 1..30   got: 900/900 cases ok
+
+==== Tuples ====
+val it = () : unit
+val t1 = (1,2,3) : int * int * int
+val t2 = (4,(5.0,6)) : int * (real * int)
+val t3 = (7,8.0,"nine") : int * real * string
+PASS  #1(t1)   got: 1
+PASS  #1(t2)   got: 4
+PASS  #1(#2(t2))   got: 5.0
+PASS  #2(#2(t2))   got: 6
+PASS  #3(t3)   got: "nine"
+PASS  (1,2) = (2,3)   got: false
+PASS  (1,2) = (1,2)   got: true
+PASS  tuple types (compile-time ascription)   got: types ok
+
+==== Lists, hd, tl, ::, equality ====
+val it = () : unit
+val it = [1,2,3] : int list
+val it = [true,false,true] : bool list
+val it = [[1,2,3],[4,5],[6]] : int list list
+val it = [] : 'a list
+val it = [] : 'a list
+val it = fn : 'a list -> 'a
+val it = fn : 'a list -> 'a list
+PASS  hd[1,2,3]   got: 1
+PASS  hd[[1,2],[3]]   got: [1,2]
+PASS  tl[1,2,3]   got: [2,3]
+PASS  tl[[1,2],[3]]   got: [[3]]
+PASS  hd [] raises Empty   got: exception raised
+PASS  tl [] raises Empty   got: exception raised
+PASS  5::[]   got: [5]
+PASS  1::[2,3]   got: [1,2,3]
+PASS  [1,2]::[[3],[4,5,6,7]]   got: [[1,2],[3],[4,5,6,7]]
+PASS  [1,2,3]=[1,2,3]   got: true
+PASS  [1,2]=[2,1]   got: false
+PASS  tl[1] = []   got: true
+PASS  [1,2,3]=1::[2,3]   got: true
+PASS  [1,2] = [1,2,3]   got: false
+PASS  [1,2] <> [1,2,3]   got: true
+PASS  [] = nil   got: true
+
+==== concat (if-then-else) ====
+val it = () : unit
+SML_tests.sml:201.23 Warning: calling polyEqual
+val concat = fn : ''a list * ''a list -> ''a list
+PASS  concat([1,2],[3])   got: [1,2,3]
+PASS  concat([1,2],[3,4,5])   got: [1,2,3,4,5]
+PASS  concat([],[1,2])   got: [1,2]
+PASS  concat([1,2],[])   got: [1,2]
+PASS  concat([],[])   got: []
+PASS  [1,2] @ [3]   got: [1,2,3]
+PASS  concat(a,b) = a @ b, sample lists x sample lists   got: 781/781 cases ok
+
+==== length (if-then-else) ====
+val it = () : unit
+SML_tests.sml:216.10 Warning: calling polyEqual
+val length = fn : ''a list -> int
+PASS  length[1,2,3]   got: 3
+PASS  length[[5],[4],[3],[2,1]]   got: 4
+PASS  length[]   got: 0
+PASS  length = List.length on sample lists   got: 781/781 cases ok
+
+==== doubleall ====
+val it = () : unit
+val doubleall = fn : int list -> int list
+PASS  doubleall[1,3,5,7]   got: [2,6,10,14]
+PASS  doubleall[]   got: []
+PASS  doubleall[~1,0]   got: [~2,0]
+PASS  doubleall = map (fn x => 2*x)   got: 781/781 cases ok
+
+==== reverse (if-then-else) ====
+val it = () : unit
+SML_tests.sml:238.9 Warning: calling polyEqual
+val reverse = fn : ''a list -> ''a list
+PASS  reverse [1,2,3]   got: [3,2,1]
+PASS  reverse nil   got: []
+PASS  reverse [9]   got: [9]
+PASS  reverse = List.rev   got: 781/781 cases ok
+PASS  reverse(reverse L) = L   got: 781/781 cases ok
+
+==== filter_even / sum_list ====
+val it = () : unit
+val filter_even = fn : int list -> int list
+val sum_list = fn : int list -> int
+PASS  filter_even[1,2,3,4,5,6]   got: [2,4,6]
+PASS  filter_even[1,3,5]   got: []
+PASS  filter_even[]   got: []
+PASS  filter_even[~3,~2,0,1]   got: [~2,0]
+PASS  filter_even = List.filter even   got: 781/781 cases ok
+PASS  sum_list[1,2,3,4]   got: 10
+PASS  sum_list[]   got: 0
+PASS  sum_list[~5,5]   got: 0
+PASS  sum_list = foldl op+ 0   got: 781/781 cases ok
+
+==== Pattern-matching versions: reverse, fact, length, concat ====
+val it = () : unit
+val reverse = fn : 'a list -> 'a list
+PASS  reverse [1,2,3] (pattern)   got: [3,2,1]
+PASS  reverse (pattern) = List.rev   got: 781/781 cases ok
+PASS  reverse on strings (no eqtype needed)   got: ["c","b","a"]
+val fact = fn : int -> int
+PASS  fact(0)   got: 1
+PASS  fact(5)   got: 120
+PASS  fact = factorial, n=0..12   got: 13/13 cases ok
+val length = fn : 'a list -> int
+PASS  length[1,2,3] (pattern)   got: 3
+PASS  length[] (pattern)   got: 0
+PASS  length of reals (pattern works on non-eqtypes)   got: 2
+PASS  length (pattern) = List.length   got: 781/781 cases ok
+val concat = fn : 'a list * 'a list -> 'a list
+PASS  concat([1,2],[3,4,5]) (pattern)   got: [1,2,3,4,5]
+PASS  concat([],[]) (pattern)   got: []
+PASS  concat (pattern) = @   got: 781/781 cases ok
+val reverse1 = fn : 'a list -> 'a list
+val r1 = [3.0,2.0,1.0] : real list
+[autoloading]
+[autoloading done]
+PASS  reverse1 [1.0,2.0,3.0]   got: [3.0,2.0,1.0]
+PASS  reverse1 = List.rev   got: 781/781 cases ok
+
+==== Higher-order: apply ====
+val it = () : unit
+SML_tests.sml:315.10 Warning: calling polyEqual
+val apply = fn : (''a -> 'b) * ''a list -> 'b list
+val square = fn : int -> int
+PASS  apply(square,[2,3,4])   got: [4,9,16]
+PASS  apply(double,[1,3,5,7])   got: [2,6,10,14]
+PASS  apply(square,[])   got: []
+PASS  apply(fn x => x+1, [0,9])   got: [1,10]
+PASS  apply(square,L) = map square L   got: 781/781 cases ok
+
+==== exp / exp1 (curried) ====
+val it = () : unit
+val exp = fn : int * int -> int
+PASS  exp(2,10)   got: 1024
+PASS  exp(5,0)   got: 1
+PASS  exp(~3,3)   got: ~27
+PASS  exp(b,e) = round(Math.pow) b,e in 0..6   got: 49/49 cases ok
+val exp1 = fn : int -> int -> int
+val exp1' = fn : int -> int -> int
+PASS  exp1' 2 10 (curried, fixed)   got: 1024
+val pow2 = fn : int -> int
+PASS  partial application: map (exp1' 2) [0..4]   got: [1,2,4,8,16]
+
+==== Nat datatype: plus, times, natint, intnat ====
+val it = () : unit
+datatype Nat = Suc of Nat | Zero
+val plus = fn : Nat -> Nat -> Nat
+val times = fn : Nat -> Nat -> Nat
+val natint = fn : Nat -> int
+val intnat = fn : int -> Nat
+PASS  plus (Suc Zero) (Suc Zero) = Suc(Suc Zero)   got: Suc(Suc Zero)
+PASS  times (Suc Zero) (Suc Zero) = Suc Zero   got: Suc Zero
+PASS  natint(Suc(Suc(Suc Zero)))   got: 3
+PASS  intnat(3) = Suc(Suc(Suc Zero))   got: Suc(Suc(Suc Zero))
+PASS  natint(intnat 0)   got: 0
+PASS  natint(times (intnat 3) (intnat 4))   got: 12
+val small =
+  [(0,0),(0,1),(0,2),(0,3),(0,4),(0,5),(0,6),(0,7),(1,0),(1,1),(1,2),(1,3),
+   ...] : (int * int) list
+PASS  natint(intnat n) = n, n=0..50   got: 51/51 cases ok
+PASS  plus matches +, a,b in 0..7   got: 64/64 cases ok
+PASS  times matches *, a,b in 0..7   got: 64/64 cases ok
+PASS  plus is commutative, a,b in 0..7   got: 64/64 cases ok
+
+==== Binary trees ====
+val it = () : unit
+datatype 'a BinaryTree = bt of 'a * 'a BinaryTree * 'a BinaryTree | btempty
+val left_subtree = fn : 'a BinaryTree -> 'a BinaryTree
+val right_subtree = fn : 'a BinaryTree -> 'a BinaryTree
+exception label_has_nil_argument
+val label = fn : 'a BinaryTree -> 'a
+val lookup = fn : int BinaryTree * int -> bool
+val inorder = fn : 'a BinaryTree -> 'a list
+val preorder = fn : 'a BinaryTree -> 'a list
+val postorder = fn : 'a BinaryTree -> 'a list
+val Tree = bt (2,btempty,bt (3,btempty,bt #)) : int BinaryTree
+val Tree1 = bt (3,btempty,btempty) : int BinaryTree
+val Tree2 = bt (5,bt (1,btempty,btempty),btempty) : int BinaryTree
+val Tree3 = bt (7,bt (4,btempty,btempty),bt (12,btempty,btempty))
+  : int BinaryTree
+val Tree4 = bt ("*",bt ("/",bt #,bt #),bt ("exp",bt #,bt #))
+  : string BinaryTree
+val Expression = bt ("+",bt ("*",bt #,bt #),bt ("*",bt #,bt #))
+  : string BinaryTree
+PASS  lookup(Tree,6)   got: true
+PASS  lookup(Tree,1)   got: false
+PASS  lookup(Tree,8)   got: true
+PASS  lookup(Tree,9)   got: false
+PASS  lookup(btempty,6)   got: false
+PASS  lookup(Tree3,12)   got: true
+PASS  lookup(Tree2,1)   got: true
+PASS  lookup(Tree,x) = member(inorder Tree), x=~5..15   got: 21/21 cases ok
+PASS  inorder(Tree)   got: [2,3,5,6,7,8]
+PASS  preorder(Tree)   got: [2,3,7,6,5,8]
+PASS  postorder(Tree)   got: [5,6,8,7,3,2]
+PASS  inorder(btempty)   got: []
+PASS  inorder(Tree1)   got: [3]
+PASS  inorder(Tree2)   got: [1,5]
+PASS  preorder(Tree3)   got: [7,4,12]
+PASS  postorder(Tree3)   got: [4,12,7]
+PASS  inorder(Expression)   got: ["2","+","5","*","3","*","4","+","1","*","6"]
+PASS  preorder(Expression)   got: ["+","*","+","2","5","*","3","4","*","1","6"]
+PASS  postorder(Expression)   got: ["2","5","+","3","4","*","*","1","6","*","+"]
+PASS  inorder(Tree4)   got: ["7","-","a","/","5","*","a","+","b","exp","3"]
+PASS  preorder(Tree4)   got: ["*","/","-","7","a","5","exp","+","a","b","3"]
+PASS  postorder(Tree4)   got: ["7","a","-","5","/","a","b","+","3","exp","*"]
+PASS  inorder of a BST is sorted (Tree, Tree2, Tree3)   got: sorted
+PASS  all traversals have same length (number of nodes)   got: 5/5 cases ok
+PASS  label Tree   got: 2
+PASS  label Tree4   got: "*"
+PASS  label(right_subtree Tree)   got: 3
+PASS  label(left_subtree Tree3)   got: 4
+PASS  left_subtree Tree = btempty   got: true
+PASS  left_subtree btempty = btempty   got: true
+PASS  right_subtree btempty = btempty   got: true
+PASS  label btempty raises label_has_nil_argument   got: exception raised
+PASS  label btempty raises *exactly* label_has_nil_argument   got: label_has_nil_argument
+
+==== Exercises slide (SMLExercises.pptx) ====
+val it = () : unit
+val e1 = (3,2.5) : int * real
+val e2 = fn : int * real -> int
+val e3 = [true,false,true] : bool list
+val e4 = [[true],[false,true],[]] : bool list list
+PASS  e1 : int * real   got: compiles
+PASS  e2 : (int*real) -> int, e2(3,2.7)   got: 5
+PASS  e3 : bool list has 3 elems   got: 3
+PASS  e4 : bool list list has 3 elems   got: 3
+val fq = fn : int * real -> real
+PASS  fq(3,9.0)   got: 3.0
+PASS  fq(4,9.0)   got: 9.0
+val fib = fn : int -> int
+PASS  fib 0   got: 1
+PASS  fib 1   got: 1
+PASS  fib 10   got: 89
+PASS  fib 20   got: 10946
+PASS  fib n = fib(n-1)+fib(n-2), n=2..20   got: 19/19 cases ok
+val add5 = fn : int list -> int list
+val add5map = fn : int list -> int list
+PASS  add5 [1,2,3]   got: [6,7,8]
+PASS  add5 []   got: []
+PASS  add5map [1,2,3]   got: [6,7,8]
+PASS  add5map [~5]   got: [0]
+PASS  add5 = add5map on sample lists   got: 781/781 cases ok
+
+=====
+SML RESULTS: 178 passed, 0 failed
+=====
+[autoloading]
+[autoloading done]
